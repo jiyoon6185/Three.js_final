@@ -4,7 +4,8 @@ import * as THREE from 'three'
 import { addDefaultMeshes, addStandardMesh} from './addDefaultMeshes.js'
 import { addLight } from './addLight.js'
 import Model from './model'
-
+import { manager } from './manager'
+ 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
 camera.position.set(0,0,5)
@@ -14,7 +15,8 @@ const meshes = {}
 const lights = {}
 const mixers = [] //array
 
-const clock = new THREE.Clock() //timer
+const clock = new THREE.Clock() // timer
+const LoadingManager = manager () // creating new global variable
 
 init() //calling init outside of init function
 
@@ -48,6 +50,9 @@ function instances(){
     position: new THREE.Vector3(0, -0.8, 3),
     animationState: true,
     mixers: mixers,
+    replace: true,
+    replaceURL: './gold.png',
+    manager: LoadingManager,
   })
   flowers.init()
 }
@@ -59,6 +64,13 @@ function animate(){
   for(const mixer of mixers) {
     mixer.update(delta)
   }
+
+  // if (meshes.flower){ //cheap way to do it
+  //   meshes.flower.rotation.y -= 0.01
+  // } 
+
+  //trying to rotate even before model is loaded
+  //it's not as fast as animate code 
 
   meshes.standard.rotation.x += 0.001
   meshes.standard.rotation.y += 0.01
