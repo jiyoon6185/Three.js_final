@@ -3,6 +3,7 @@ import './style.css'
 import * as THREE from 'three' 
 import { addDefaultMeshes, addStandardMesh} from './addDefaultMeshes.js'
 import { addLight } from './addLight.js'
+import Model from './model'
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
@@ -11,6 +12,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true})
 
 const meshes = {}
 const lights = {}
+const mixers = [] //array
 
 const clock = new THREE.Clock() //timer
 
@@ -32,10 +34,31 @@ function init(){
   scene.add (meshes.standard)
   scene.add (lights.directional)
 
+  instances()
   animate() // calls animate
 }
 
+function instances(){
+  const flowers = new Model({
+    url: 'flowers.glb',
+    name: 'flower',
+    scene: scene,
+    meshes: meshes, 
+    scale: new THREE.Vector3(2, 2, 2),
+    position: new THREE.Vector3(0, -0.8, 3),
+    animationState: true,
+    mixers: mixers,
+  })
+  flowers.init()
+}
+
+
 function animate(){
+
+  const delta = clock.getDelta()
+  for(const mixer of mixers) {
+    mixer.update(delta)
+  }
 
   meshes.standard.rotation.x += 0.001
   meshes.standard.rotation.y += 0.01
