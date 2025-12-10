@@ -5,6 +5,7 @@ import { addDefaultMeshes, addStandardMesh} from './addDefaultMeshes.js'
 import { addLight } from './addLight.js'
 import Model from './model'
 import { manager } from './manager'
+import gsap from 'gsap'
  
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
@@ -26,35 +27,55 @@ function init(){
   document.body.appendChild(renderer.domElement) // telling us our website body - eg.) "put the image we create in the website"
   
 //add our meshes into our container then add to scene
-  meshes.default = addDefaultMeshes({ xPos: -2 })
-  meshes.standard = addStandardMesh({ xPos: 2 })
+  //meshes.default = addDefaultMeshes({ xPos: -2 })
+  //meshes.standard = addStandardMesh({ xPos: 2 })
   
   lights.directional = addLight()
 
   //add to scene
-  scene.add (meshes.default)
-  scene.add (meshes.standard)
+  //scene.add (meshes.default)
+  //scene.add (meshes.standard)
   scene.add (lights.directional)
 
+  //interaction()
   instances()
   animate() // calls animate
 }
 
+// function interaction() {
+// 	const leftButton = document.querySelector('.left')
+// 	const rightButton = document.querySelector('.right')
+// 	rightButton.addEventListener('click', () => {
+// 		gsap.to(meshes.keycap.position, {
+// 			x: 3,
+// 			duration: 3,
+// 			ease: 'power2.inOut',
+// 		})
+// 		gsap.to(meshes.keycap.scale, {
+// 			x: 3,
+// 			y: 0.2,
+// 			z: 1.5,
+// 			duration: 3,
+// 			ease: 'power2.inOut',
+// 		})
+// 	})
+// }
+
 function instances(){
-  const flowers = new Model({
-    url: 'flowers.glb',
-    name: 'flower',
+  const keycap = new Model({
+    url: 'keycap.glb',
+    name: 'keycap',
     scene: scene,
     meshes: meshes, 
-    scale: new THREE.Vector3(2, 2, 2),
-    position: new THREE.Vector3(0, -0.8, 3),
+    scale: new THREE.Vector3(0.2, 0.2, 0.2),
+    position: new THREE.Vector3(0, -0.4, 3),
     animationState: true,
     mixers: mixers,
     replace: true,
     replaceURL: './gold.png',
     manager: LoadingManager,
   })
-  flowers.init()
+  keycap.init()
 }
 
 
@@ -65,6 +86,10 @@ function animate(){
     mixer.update(delta)
   }
 
+  if (meshes.keycap) {
+    meshes.keycap.rotation.y += 0.01
+  }
+
   // if (meshes.flower){ //cheap way to do it
   //   meshes.flower.rotation.y -= 0.01
   // } 
@@ -72,10 +97,10 @@ function animate(){
   //trying to rotate even before model is loaded
   //it's not as fast as animate code 
 
-  meshes.standard.rotation.x += 0.001
-  meshes.standard.rotation.y += 0.01
-  meshes.default.rotation.x -= 0.001
-  meshes.default.rotation.y -= 0.02
+  //meshes.standard.rotation.x += 0.001
+  //meshes.standard.rotation.y += 0.01
+  //meshes.default.rotation.x -= 0.001
+  //meshes.default.rotation.y -= 0.02
   
   requestAnimationFrame(animate) //requests animation frame every single frame
   renderer.render(scene,camera) //renderer to take in our scene
