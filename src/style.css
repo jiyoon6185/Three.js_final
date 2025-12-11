@@ -1,60 +1,282 @@
+/* Import modern fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
 }
-canvas {
-	width: 100vw;
-	height: 100vh;
+
+body {
+  background-image: url('./hero.png');
+  background-size: cover; /* or 'contain' to show full image without cropping */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-/* .button {
-	position: absolute;
-	pointer-events: auto;
-	opacity: 1;
-	width: 100px;
-	height: 50px;
-	background-color: #b6b6b6;
-	color: #fff;
-	border: none;
-	border-radius: 5px;
-	cursor: default;
-	transition: all 0.3s ease;
+canvas {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
-.left {
-	top: 50%;
-	left: 40px;
-	transform: translateY(-50%);
+
+/* Futuristic Popup Styles */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  font-family: 'Space Grotesk', sans-serif; /* Main font */
 }
-.right {
-	top: 50%;
-	right: 40px;
-	transform: translateY(-50%);
+
+.popup-overlay.hidden {
+  display: none;
 }
-.button.active {
-	pointer-events: auto;
-	background-color: #000;
-	opacity: 1;
-	cursor: pointer;
+
+.popup-container {
+  position: relative;
+  width: 500px;
+  max-width: 90vw;
 }
-.button.active:hover {
-	opacity: 0.8;
+
+.popup-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+  opacity: 0.75;
+  filter: blur(16px);
+  animation: pulse 2s ease-in-out infinite;
 }
-.button.active:active {
-	transform: scale(0.95);
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.5; }
 }
-.loader {
-	position: absolute;
-	font-family: Arial, Helvetica, sans-serif;
-	opacity: 1;
-	width: 100vw;
-	height: 100vh;
-	z-index: 2;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	font-size: 24px;
-	font-weight: bold;
-	color: #fff;
-	background-color: #000;
-} */
+
+.popup-content {
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: rgba(15, 23, 42, 0.95);
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: rgba(30, 41, 59, 0.5);
+  color: #22d3ee;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 300;
+}
+
+.close-btn:hover {
+  border-color: #67e8f9;
+  background: rgba(34, 211, 238, 0.2);
+  color: #67e8f9;
+  transform: scale(1.1);
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22d3ee;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+}
+
+.popup-header h2 {
+  font-family: 'Orbitron', sans-serif; /* Futuristic header font */
+  font-size: 24px;
+  font-weight: 900;
+  color: #67e8f9;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+}
+
+.popup-message {
+  font-family: 'Space Grotesk', sans-serif; /* Clean body font */
+  font-size: 18px;
+  font-weight: 400;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+.ctrl-key {
+  font-family: 'Share Tech Mono', monospace; /* Tech monospace font */
+  font-weight: 400;
+  color: #22d3ee;
+  background: rgba(30, 41, 59, 0.5);
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+.popup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  color: rgba(34, 211, 238, 0.5);
+  font-family: 'Share Tech Mono', monospace; /* Monospace for footer */
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.bottom-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+}
+
+/* Batman-style Signal */
+.batman-signal {
+  position: fixed;
+  top: 5%; 
+  left: 10%;
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.batman-signal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.signal-content {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signal-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%); /* White glow */
+  filter: blur(30px);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.signal-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  z-index: 2;
+}
+
+.ctrl-text, .create-text {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: #ffffff; 
+  text-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.8),
+    0 0 40px rgba(255, 255, 255, 0.6),
+    0 0 60px rgba(255, 255, 255, 0.4);
+  animation: flicker 3s ease-in-out infinite;
+}
+
+.plus {
+  font-size: 32px;
+  color: #e0e0e0; /* Light gray */
+  font-weight: 700;
+  text-shadow: 
+    0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45%, 55% { opacity: 0.95; }
+  50% { opacity: 0.9; }
+}
+
+.signal-beam {
+  position: absolute;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 400px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.2) 0%, /* White beam */
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%);
+  filter: blur(10px);
+  opacity: 0.6;
+  animation: beamPulse 2s ease-in-out infinite;
+}
+
+@keyframes beamPulse {
+  0%, 100% { 
+    opacity: 0.4;
+    transform: translateX(-50%) scaleY(1);
+  }
+  50% { 
+    opacity: 0.7;
+    transform: translateX(-50%) scaleY(1.05);
+  }
+}
